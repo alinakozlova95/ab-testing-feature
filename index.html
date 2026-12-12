@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Распределение A/B</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="src/assignment.js"></script>
+  <script defer src="src/simulation.js"></script>
+  <script defer src="src/demo.js"></script>
+</head>
+<body>
+  <main class="workspace">
+    <header class="page-heading">
+      <h1>Распределение A/B</h1>
+      <p>Назначьте группу пользователю или проверьте доли на синтетической выборке.</p>
+    </header>
+
+    <div class="workspace-grid">
+      <section class="panel setup" aria-labelledby="setup-title">
+        <h2 id="setup-title">Параметры эксперимента</h2>
+        <form id="assignment-form" novalidate>
+          <div class="identity-fields">
+            <label for="experiment-id">Идентификатор эксперимента</label>
+            <input id="experiment-id" name="experimentId" value="demo-1" autocomplete="off" spellcheck="false">
+            <label for="user-id">Идентификатор пользователя</label>
+            <input id="user-id" name="userId" value="synthetic-42" autocomplete="off" spellcheck="false"
+              aria-describedby="user-hint">
+            <p class="field-hint" id="user-hint">Нужен только для одиночного назначения.</p>
+          </div>
+
+          <fieldset>
+            <legend>Доли групп</legend>
+            <div class="share-fields" id="share-fields">
+              <div>
+                <label for="share-a"><span class="dot dot-a"></span>Группа A</label>
+                <div class="percent-field">
+                  <input id="share-a" name="shareA" value="30" inputmode="decimal" aria-describedby="share-hint">
+                  <span aria-hidden="true">%</span>
+                </div>
+              </div>
+              <div>
+                <label for="share-b"><span class="dot dot-b"></span>Группа B</label>
+                <div class="percent-field">
+                  <input id="share-b" name="shareB" value="70" inputmode="decimal" aria-describedby="share-hint">
+                  <span aria-hidden="true">%</span>
+                </div>
+              </div>
+            </div>
+            <p class="field-hint" id="share-hint">В сумме 100%. До двух знаков после запятой.</p>
+          </fieldset>
+
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+          <div class="actions">
+            <button type="submit" class="primary">Назначить группу</button>
+            <button type="button" class="secondary" id="simulate">Запустить моделирование</button>
+          </div>
+        </form>
+      </section>
+
+      <div class="results">
+        <section class="panel assignment" aria-labelledby="assignment-title">
+          <div>
+            <h2 id="assignment-title">Назначение группы</h2>
+            <p id="assignment-context" class="field-hint" hidden></p>
+          </div>
+          <output id="group-result" class="group-result" aria-label="Назначенная группа">—</output>
+        </section>
+
+        <section class="panel statistics" aria-labelledby="statistics-title">
+          <h2 id="statistics-title">Моделирование</h2>
+          <p id="simulation-context" class="field-hint" role="status">10 000 синтетических пользователей</p>
+          <div id="distribution-bar" class="distribution-bar" aria-hidden="true">
+            <span id="distribution-a"></span>
+            <span id="distribution-b"></span>
+          </div>
+          <table>
+            <caption class="sr-only">Статистика распределения синтетических пользователей по группам</caption>
+            <thead>
+              <tr><th scope="col">Группа</th><th scope="col">Пользователи</th><th scope="col">Доля</th><th scope="col">Отклонение, п. п.</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><span class="dot dot-a"></span>A</th>
+                <td id="count-a">—</td><td id="actual-a">—</td><td id="deviation-a">—</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="dot dot-b"></span>B</th>
+                <td id="count-b">—</td><td id="actual-b">—</td><td id="deviation-b">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
